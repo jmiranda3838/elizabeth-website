@@ -860,14 +860,16 @@
   line-height: 1.8;
 }
 
-.draw-from-inner a {
+.draw-from-inner a,
+.board-lead a {
   color: var(--text-primary);
   text-decoration: underline;
   text-decoration-color: var(--dusty-peach);
   text-underline-offset: 3px;
 }
 
-.draw-from-inner a:hover {
+.draw-from-inner a:hover,
+.board-lead a:hover {
   color: var(--warm-clay);
 }
 

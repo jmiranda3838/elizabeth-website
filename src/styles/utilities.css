@@ -26,6 +26,19 @@
   color: var(--sage);
 }
 
+/* Screen-reader-only text, e.g. "(opens in a new tab)" inside an external link */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* === Utilities: Responsive === */
 @media (max-width: 768px) {
   .section {
