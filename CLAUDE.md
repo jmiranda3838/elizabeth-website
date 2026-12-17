@@ -35,7 +35,7 @@ Guidance for Claude Code when working in this repository.
 
 - **Pushing `main` deploys immediately** to the public preview at https://jmiranda3838.github.io/elizabeth-website/ (`.github/workflows/deploy.yml`, `withastro/action`). CI runs only `astro build`, **not** `npm run check`, so the local gate is the only gate. Push only when asked.
 - The feedback Worker deploys separately (`npx wrangler deploy`, out-of-band; see below).
-- **Launch checklist** (also the comment at the top of `astro.config.mjs`): set `site` to the real domain and `base` back to `'/'`, remove the `noindex, nofollow` meta in BaseLayout.astro, restore `public/robots.txt` to `Allow: /`, and update `ALLOWED_ORIGINS` in `feedback-worker/wrangler.toml` if the overlay stays.
+- **Launch checklist** (also the comment at the top of `astro.config.mjs`): set `site` to `https://www.elizabetharmstrongtherapy.com` (her domain; the old Wix site lives there until launch) and `base` back to `'/'`, remove the `noindex, nofollow` meta in BaseLayout.astro, restore `public/robots.txt` to `Allow: /`, and update `ALLOWED_ORIGINS` in `feedback-worker/wrangler.toml` if the overlay stays.
 
 ## Architecture
 
@@ -67,7 +67,7 @@ feedback-worker/      # Cloudflare Worker behind the review overlay
 
 ### Key Conventions
 
-**Routing**: `build.format: 'file'`, so routes are `/about.html` etc. **Every internal link needs the `.html` suffix.** Retired URLs are redirects in `astro.config.mjs`: `/therapy → /` and `/ways → /index.html#services`.
+**Routing**: `build.format: 'file'`, so routes are `/about.html` etc. **Every internal link needs the `.html` suffix.** Retired URLs are redirects in `astro.config.mjs`: `/therapy → /`, `/ways → /index.html#services`, and the old Wix site's five page addresses. Their targets ignore the base path, so they only land correctly after launch.
 
 **Base path (footgun)**: the preview builds with `base: '/elizabeth-website'`. **Every internal link and asset path goes through `withBase()`** (`@/lib/withBase`): `href={withBase('/about.html')}`, `src={withBase('/images/x.jpg')}`. It leaves external URLs, `#anchors`, `mailto:`/`tel:` and `//…` untouched, so wrap everything. CSS `url()` cannot see the base, so base-aware backgrounds use an inline `style="background-image: …"` (see the index.astro hero) or an SVG component. Never write a bare `url(/images/…)` in CSS.
 

@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 // https://astro.build/config
 export default defineConfig({
   // ⚠️ PREVIEW config — review deploy on GitHub Pages (subpath).
-  // At launch: set `site` to the real domain, set `base` back to '/', remove the
+  // At launch: set `site` to https://www.elizabetharmstrongtherapy.com, set `base` back to '/', remove the
   // noindex meta in BaseLayout, and restore public/robots.txt to Allow.
   // `site` + `base` drive canonical links, Open Graph URLs (BaseLayout), and the sitemap.
   site: "https://jmiranda3838.github.io",
@@ -19,10 +19,16 @@ export default defineConfig({
     format: "file",
   },
 
-  // Meta-refresh stubs for retired pages (therapy + offerings hub merged into the homepage)
+  // Meta-refresh stubs for retired pages (therapy + offerings hub merged into the homepage),
+  // then the old Wix site's addresses, so existing links keep working once the domain moves here
   redirects: {
     "/therapy": "/",
     "/ways": "/index.html#services",
+    "/about-elizabeth": "/about.html",
+    "/fees-insurance": "/fees.html",
+    "/events-page": "/retreat.html",
+    "/why-therapy": "/",
+    "/how-can-i-help-you": "/",
   },
 
   integrations: [

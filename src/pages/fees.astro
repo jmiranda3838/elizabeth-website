@@ -90,12 +90,51 @@ import { MeadowHorizon, PottingBench } from "@illustrations/scenes";
         </p>
       </div>
 
-      <div class="fees-detail">
+      {/* Federally required notice: CMS model wording (45 CFR 149.610). Don't paraphrase it. */}
+      <div class="fees-detail" id="good-faith-estimate">
         <h3>Good Faith Estimate</h3>
         <p>
-          Under the No Surprises Act, you have the right to a &ldquo;Good Faith Estimate&rdquo; of
-          what your care will cost. I&rsquo;ll provide one before we begin, and I&rsquo;m always
-          happy to answer questions about it.
+          <strong
+            >You have the right to receive a &ldquo;Good Faith Estimate&rdquo; explaining how much
+            your health care will cost.</strong
+          >
+        </p>
+        <p>
+          Under the law, health care providers need to give patients who don&rsquo;t have certain
+          types of health care coverage or who are not using certain types of health care coverage
+          an estimate of their bill for health care items and services before those items or
+          services are provided.
+        </p>
+        <ul>
+          <li>
+            You have the right to receive a Good Faith Estimate for the total expected cost of any
+            health care items or services upon request or when scheduling such items or services.
+            This includes related costs like medical tests, prescription drugs, equipment, and
+            hospital fees.
+          </li>
+          <li>
+            If you schedule a health care item or service at least 3 business days in advance, make
+            sure your health care provider or facility gives you a Good Faith Estimate in writing
+            within 1 business day after scheduling. If you schedule a health care item or service at
+            least 10 business days in advance, make sure your health care provider or facility gives
+            you a Good Faith Estimate in writing within 3 business days after scheduling. You can
+            also ask any health care provider or facility for a Good Faith Estimate before you
+            schedule an item or service. If you do, make sure the health care provider or facility
+            gives you a Good Faith Estimate in writing within 3 business days after you ask.
+          </li>
+          <li>
+            If you receive a bill that is at least $400 more for any provider or facility than your
+            Good Faith Estimate from that provider or facility, you can dispute the bill.
+          </li>
+        </ul>
+        <p>
+          For questions or more information about your right to a Good Faith Estimate, visit <a
+            href="https://www.cms.gov/nosurprises/consumers">www.cms.gov/nosurprises/consumers</a
+          > or call <a href="tel:+18009853059">1-800-985-3059</a>.
+        </p>
+        <p>
+          I&rsquo;ll provide your estimate before we begin, and I&rsquo;m always happy to answer
+          questions about it.
         </p>
       </div>
 
@@ -279,6 +318,14 @@ import { MeadowHorizon, PottingBench } from "@illustrations/scenes";
       margin-bottom: 0;
     }
     .fees-detail h3 {
+      margin-bottom: var(--space-3);
+    }
+    .fees-detail ul {
+      margin: 0 0 var(--space-4);
+      padding-left: var(--space-5);
+      list-style: disc;
+    }
+    .fees-detail li {
       margin-bottom: var(--space-3);
     }
     .fees-detail a {
