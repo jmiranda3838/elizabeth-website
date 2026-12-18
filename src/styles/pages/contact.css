@@ -77,12 +77,6 @@
   gap: var(--space-2);
 }
 
-.form-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-6);
-}
-
 .form-label {
   font-size: var(--text-sm);
   font-weight: 500;
@@ -101,8 +95,10 @@
   padding: var(--space-4);
   font-size: var(--text-base);
   color: var(--text-primary);
-  background-color: var(--warm-paper);
-  border: var(--border-thin);
+  /* White fields with a sage-grey edge (over 4:1 against the paper), so it is
+     obvious where to click */
+  background-color: #fff;
+  border: 1px solid var(--slate-olive);
   border-radius: var(--radius-md);
   transition:
     border-color var(--transition-fast),
@@ -125,26 +121,6 @@
   resize: vertical;
 }
 
-.form-checkbox-group {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-}
-
-.form-checkbox {
-  width: 20px;
-  height: 20px;
-  margin-top: 2px;
-  flex-shrink: 0;
-  accent-color: var(--dusty-peach);
-}
-
-.form-checkbox-label {
-  font-size: var(--text-sm);
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
 .form-submit {
   margin-top: var(--space-4);
 }
@@ -152,7 +128,7 @@
 /* Form error states */
 .form-input.error,
 .form-textarea.error {
-  border-color: var(--muted-rose);
+  border-color: var(--clay-deep);
   box-shadow: 0 0 0 3px rgba(198, 148, 145, 0.2);
 }
 
@@ -164,11 +140,6 @@
     0 0 0 4px rgba(198, 148, 145, 0.3);
 }
 
-.form-checkbox.error {
-  outline: 2px solid var(--muted-rose);
-  outline-offset: 2px;
-}
-
 /* Per-field message, added by form-validation.js and tied to the
    field with aria-describedby */
 .form-error {
@@ -178,32 +149,6 @@
   border-left: 2px solid var(--muted-rose);
   padding-left: var(--space-2);
   margin-bottom: 0;
-}
-
-/* The checkbox row is flex: the message wraps onto its own line,
-   aligned with the label text */
-.form-checkbox-group {
-  flex-wrap: wrap;
-}
-
-.form-checkbox-group .form-checkbox-label {
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.form-checkbox-group .form-error {
-  flex-basis: calc(100% - 20px - var(--space-3));
-  margin-left: calc(20px + var(--space-3));
-}
-
-/* Select dropdown styling */
-select.form-input {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23543123' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  padding-right: 2.5rem;
-  cursor: pointer;
 }
 
 /* Helpers previously in scoped <style> block */
@@ -253,10 +198,6 @@ select.form-input {
 
 @media (max-width: 900px) {
   .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .form-row {
     grid-template-columns: minmax(0, 1fr);
   }
 }

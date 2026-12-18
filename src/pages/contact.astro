@@ -127,29 +127,16 @@ const WEB3FORMS_KEY = "0221efb7-9e75-4ef1-9b42-28e9faf2694c";
               tabindex="-1"
               autocomplete="off"
             />
-            <div class="form-row">
-              <div class="form-group">
-                <label for="first-name" class="form-label">First Name</label>
-                <input
-                  type="text"
-                  id="first-name"
-                  name="first-name"
-                  class="form-input"
-                  required
-                  autocomplete="given-name"
-                />
-              </div>
-              <div class="form-group">
-                <label for="last-name" class="form-label">Last Name</label>
-                <input
-                  type="text"
-                  id="last-name"
-                  name="last-name"
-                  class="form-input"
-                  required
-                  autocomplete="family-name"
-                />
-              </div>
+            <div class="form-group">
+              <label for="name" class="form-label">Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                class="form-input"
+                required
+                autocomplete="name"
+              />
             </div>
 
             <div class="form-group">
@@ -166,29 +153,13 @@ const WEB3FORMS_KEY = "0221efb7-9e75-4ef1-9b42-28e9faf2694c";
 
             <div class="form-group">
               <label for="phone" class="form-label">
-                Phone Number <span class="optional">(optional)</span>
+                Phone <span class="optional">(optional)</span>
               </label>
               <input type="tel" id="phone" name="phone" class="form-input" autocomplete="tel" />
             </div>
 
             <div class="form-group">
-              <label for="service" class="form-label">
-                What are you interested in? <span class="optional">(optional)</span>
-              </label>
-              <select id="service" name="service" class="form-input">
-                <option value="">Select an option...</option>
-                <option value="individual">Individual Therapy</option>
-                <option value="couples">Couples Therapy</option>
-                <option value="family">Family Therapy</option>
-                <option value="reiki">Reiki (energy work)</option>
-                <option value="unsure">Not sure yet</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="message" class="form-label">
-                Tell me a little about what brings you here
-              </label>
+              <label for="message" class="form-label">Message</label>
               <textarea
                 id="message"
                 name="message"
@@ -196,15 +167,6 @@ const WEB3FORMS_KEY = "0221efb7-9e75-4ef1-9b42-28e9faf2694c";
                 rows="5"
                 placeholder="Feel free to share as much or as little as you'd like..."
                 required></textarea>
-            </div>
-
-            <div class="form-checkbox-group">
-              <input type="checkbox" id="privacy" name="privacy" class="form-checkbox" required />
-              <label for="privacy" class="form-checkbox-label">
-                I understand that email is not a secure form of communication. I consent to
-                receiving a response via email and understand that sensitive information should be
-                shared only during our phone or video sessions.
-              </label>
             </div>
 
             <div class="form-submit">

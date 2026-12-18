@@ -63,20 +63,14 @@
       var el = contactForm.querySelector('input[name="' + name + '"]');
       return el ? el.value : "";
     };
-    var service = contactForm.querySelector("#service");
-    var interest =
-      service && service.value ? service.options[service.selectedIndex].text : "Not specified";
-
     var data = new FormData();
     data.append("access_key", hidden("access_key"));
     data.append("subject", hidden("subject"));
     data.append("from_name", hidden("from_name"));
-    data.append("name", (value("first-name") + " " + value("last-name")).trim());
+    data.append("name", value("name"));
     data.append("email", value("email"));
     data.append("phone", value("phone") || "Not given");
-    data.append("interested_in", interest);
     data.append("message", value("message"));
-    data.append("agreed_to_email_reply", "Yes");
     return data;
   }
 
@@ -85,11 +79,9 @@
   contactForm.noValidate = true;
 
   var messages = {
-    "first-name": "Please enter your first name.",
-    "last-name": "Please enter your last name.",
+    name: "Please enter your name.",
     email: "Please enter your email address.",
-    message: "Please tell me a little about what brings you here.",
-    privacy: "Please check this box to continue.",
+    message: "Please enter a message.",
   };
   var invalidEmailMessage = "Please enter a valid email address, like name@example.com.";
 
