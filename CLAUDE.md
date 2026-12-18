@@ -8,7 +8,7 @@ Guidance for Claude Code when working in this repository.
 
 - **Rebrand in progress**: the logo and `og:site_name` say "Growing Brighter Therapy", but most page titles still end in "| Elizabeth Armstrong Therapy" (about.astro already uses the new brand). Ask before mass-renaming.
 - **Pre-launch preview**: the site deploys to GitHub Pages under a subpath, with `noindex`. See "Deploy & launch".
-- **Contact form**: posts to Web3Forms, which emails each message to whoever owns the access key in contact.astro. The key there is a **test key** on a test account; swapping in the key from Elizabeth's own account is on the launch checklist. Web3Forms only accepts posts from the web address the form was registered with, so the form fails on localhost by design.
+- **Contact form**: posts to Web3Forms, which emails each message to whoever owns the access key in contact.astro. The key there is a **test key** on a test account; swapping in the key from Elizabeth's own account is on the launch checklist. Web3Forms sits behind Cloudflare's bot check, which blocks curl and headless browsers (Playwright included), so a real send can only be tested by hand in a normal browser.
 
 ## Development
 
