@@ -4,6 +4,11 @@ import { IconEmail, IconPhone, IconLocation, IconClock } from "@illustrations/ic
 import { FloatingBotanical1, FloatingBotanical2 } from "@illustrations/botanicals";
 import { DoorwayFrame, DoorwayLight, ReachOutStep } from "@illustrations/scenes";
 import "@styles/pages/contact.css";
+
+// Web3Forms emails each submission to the address that owns this key. Keys are public by design.
+// TEST KEY: it belongs to a test account, so messages do not reach Elizabeth yet.
+// Swap in the key from Elizabeth's own Web3Forms account before launch.
+const WEB3FORMS_KEY = "0221efb7-9e75-4ef1-9b42-28e9faf2694c";
 ---
 
 <BaseLayout
@@ -99,7 +104,29 @@ import "@styles/pages/contact.css";
             Fill out the form below and I'll be in touch within one business day.
           </p>
 
-          <form class="contact-form" id="contact-form" action="#" method="POST">
+          <form
+            class="contact-form"
+            id="contact-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+          >
+            <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+            <input
+              type="hidden"
+              name="subject"
+              value="New consultation request from your website"
+            />
+            <input type="hidden" name="from_name" value="Website contact form" />
+            {
+              /* Spam trap: people never see or tick this; Web3Forms drops any submission that does */
+            }
+            <input
+              type="checkbox"
+              name="botcheck"
+              style="display: none;"
+              tabindex="-1"
+              autocomplete="off"
+            />
             <div class="form-row">
               <div class="form-group">
                 <label for="first-name" class="form-label">First Name</label>
@@ -187,7 +214,9 @@ import "@styles/pages/contact.css";
             </div>
           </form>
 
-          <div class="form-notice" id="form-notice" role="status" aria-live="polite" hidden></div>
+          {/* The result gets keyboard focus when it appears, which is what announces it */}
+          <div class="form-notice" id="form-notice" hidden></div>
+          <p class="sr-only" id="form-status" role="status" aria-live="polite"></p>
         </div>
       </div>
     </div>

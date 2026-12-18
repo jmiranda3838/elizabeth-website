@@ -5,7 +5,8 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   // ⚠️ PREVIEW config — review deploy on GitHub Pages (subpath).
   // At launch: set `site` to https://www.elizabetharmstrongtherapy.com, set `base` back to '/', remove the
-  // noindex meta in BaseLayout, and restore public/robots.txt to Allow.
+  // noindex meta in BaseLayout, restore public/robots.txt to Allow, and swap WEB3FORMS_KEY in
+  // contact.astro for Elizabeth's own key.
   // `site` + `base` drive canonical links, Open Graph URLs (BaseLayout), and the sitemap.
   site: "https://jmiranda3838.github.io",
   base: "/elizabeth-website",

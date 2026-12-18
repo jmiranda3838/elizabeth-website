@@ -655,3 +655,9 @@ select.form-input {
     animation: none;
   }
 }
+
+/* While a message is being sent the button waits, so it can't be sent twice */
+.form-submit .btn[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: progress;
+}

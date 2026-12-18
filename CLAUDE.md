@@ -8,7 +8,7 @@ Guidance for Claude Code when working in this repository.
 
 - **Rebrand in progress**: the logo and `og:site_name` say "Growing Brighter Therapy", but most page titles still end in "| Elizabeth Armstrong Therapy" (about.astro already uses the new brand). Ask before mass-renaming.
 - **Pre-launch preview**: the site deploys to GitHub Pages under a subpath, with `noindex`. See "Deploy & launch".
-- **Known placeholder (by design, don't "fix" it without asking)**: the contact form has no backend (a valid submit shows an honest "not connected yet, email or call" notice).
+- **Contact form**: posts to Web3Forms, which emails each message to whoever owns the access key in contact.astro. The key there is a **test key** on a test account; swapping in the key from Elizabeth's own account is on the launch checklist. Web3Forms only accepts posts from the web address the form was registered with, so the form fails on localhost by design.
 
 ## Development
 
@@ -35,7 +35,7 @@ Guidance for Claude Code when working in this repository.
 
 - **Pushing `main` deploys immediately** to the public preview at https://jmiranda3838.github.io/elizabeth-website/ (`.github/workflows/deploy.yml`, `withastro/action`). CI runs only `astro build`, **not** `npm run check`, so the local gate is the only gate. Push only when asked.
 - The feedback Worker deploys separately (`npx wrangler deploy`, out-of-band; see below).
-- **Launch checklist** (also the comment at the top of `astro.config.mjs`): set `site` to `https://www.elizabetharmstrongtherapy.com` (her domain; the old Wix site lives there until launch) and `base` back to `'/'`, remove the `noindex, nofollow` meta in BaseLayout.astro, restore `public/robots.txt` to `Allow: /`, and update `ALLOWED_ORIGINS` in `feedback-worker/wrangler.toml` if the overlay stays.
+- **Launch checklist** (also the comment at the top of `astro.config.mjs`): set `site` to `https://www.elizabetharmstrongtherapy.com` (her domain; the old Wix site lives there until launch) and `base` back to `'/'`, remove the `noindex, nofollow` meta in BaseLayout.astro, restore `public/robots.txt` to `Allow: /`, swap `WEB3FORMS_KEY` in contact.astro for the key from Elizabeth's own Web3Forms account, and update `ALLOWED_ORIGINS` in `feedback-worker/wrangler.toml` if the overlay stays.
 
 ## Architecture
 
@@ -139,7 +139,7 @@ There are two patterns:
 | `faq-accordion.js` | FAQ accordion (one open at a time), keyboard support, expands all for print |
 | `smooth-scroll.js` | Anchor smooth-scroll with header offset |
 | `header-scroll.js` | Header shadow past 100px; active `.nav-link` by `pathname.endsWith(href)` |
-| `form-validation.js` | Contact form validation and errors. **No backend**: a valid submit shows the "not connected" notice |
+| `form-validation.js` | Contact form validation and errors, then sends the message to Web3Forms. Shows "sent" only on a confirmed success; any failure keeps the typed text and points to email or phone |
 | `scroll-reveal.js` | Reveal system above, plus service-card touch effects |
 | `constellation.js` | Draws the constellation lines. Desktop connections are hard-coded by star **index**; at 768 and below it draws one trail through the stars in markup order. Either way, keep the star order in index.astro in sync |
 | `conduit.js` | Drifting light motes in the reiki hero |
